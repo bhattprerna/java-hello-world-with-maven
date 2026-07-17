@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  
+
 jobs:
   test-and-coverage:
 
@@ -45,10 +45,10 @@ jobs:
           name: jacoco-report
           path: target/site/jacoco/
 
-      - name: Add JaCoCo report summary
+      - name: Publish JaCoCo Report
         uses: madrapps/jacoco-report@v1.7.2
         with:
             paths: target/site/jacoco/jacoco.xml
             token: ${{ secrets.GITHUB_TOKEN }}
-            min-coverage: 80
+            min-coverage-overall: 80
             title: "JaCoCo Code Coverage Report"
